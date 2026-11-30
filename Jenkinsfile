@@ -10,12 +10,11 @@ pipeline {
         }
 
         stage('Build & Execute Script') {
-            steps {
-                echo 'Running first.py...'
-                bat 'python first.py'
-            }
-        }
-
+    steps {
+        echo 'Running first.py...'
+        bat 'py first.py'
+    }
+}
         stage('Code Stability Check') {
             steps {
                 echo 'Verifying pipeline execution...'
