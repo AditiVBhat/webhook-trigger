@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -10,11 +11,13 @@ pipeline {
         }
 
         stage('Build & Execute Script') {
-    steps {
-        echo 'Running first.py...'
-        bat 'py first.py'
-    }
-}
+            steps {
+                echo 'Running first.py...'
+
+                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" first.py'
+            }
+        }
+
         stage('Code Stability Check') {
             steps {
                 echo 'Verifying pipeline execution...'
@@ -27,6 +30,7 @@ pipeline {
         success {
             echo 'SUCCESS: CI Pipeline completed successfully!'
         }
+
         failure {
             echo 'FAILURE: Pipeline failed. Check build logs.'
         }
